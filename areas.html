@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Arctic Aire HVAC Service Areas — We serve Metro City and surrounding communities within a 40-mile radius. Same-day service available.">
+<title>Service Areas | Arctic Aire Climate Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--color-bg:#0A0F1E;--color-bg-2:#111827;--color-bg-3:#060912;--color-ice:#A8D8EA;--color-electric:#2563EB;--color-steel:#94A3B8;--color-white:#F8FAFC;--color-pure-white:#FFFFFF;--font-display:'Cormorant Garamond',serif;--font-sans:'DM Sans',sans-serif;--font-mono:'DM Mono',monospace;--radius:4px;--transition-fast:all 0.2s cubic-bezier(0.4,0,0.2,1);--transition-med:all 0.35s cubic-bezier(0.4,0,0.2,1);--section-pad:120px 0;--container:1240px}
+@keyframes drift{from{transform:translate(0%,0%) scale(1)}to{transform:translate(6%,3%) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.001ms!important;transition-duration:0.001ms!important}}
+html{scroll-behavior:smooth}
+body{background:var(--color-bg);color:var(--color-white);font-family:var(--font-sans);font-size:17px;line-height:1.75;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.skip-link{position:absolute;top:-100px;left:16px;z-index:9999;background:var(--color-electric);color:#fff;padding:8px 16px;border-radius:var(--radius);transition:top 0.2s}
+.skip-link:focus{top:16px}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+.cursor-dot{width:10px;height:10px;background:var(--color-ice);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s ease;mix-blend-mode:screen}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.stagger>*{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.stagger.visible>*:nth-child(1){opacity:1;transform:translateY(0);transition-delay:0s}
+.stagger.visible>*:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.08s}
+.stagger.visible>*:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.16s}
+.stagger.visible>*:nth-child(4){opacity:1;transform:translateY(0);transition-delay:.24s}
+.stagger.visible>*:nth-child(5){opacity:1;transform:translateY(0);transition-delay:.32s}
+.stagger.visible>*:nth-child(6){opacity:1;transform:translateY(0);transition-delay:.40s}
+.stagger.visible>*:nth-child(7){opacity:1;transform:translateY(0);transition-delay:.48s}
+.stagger.visible>*:nth-child(8){opacity:1;transform:translateY(0);transition-delay:.56s}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--color-electric);color:#fff;font-family:var(--font-sans);font-weight:700;font-size:15px;padding:0 32px;height:52px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:0.02em;transition:var(--transition-fast)}
+.btn-primary:hover{transform:scale(1.02);box-shadow:0 0 24px rgba(37,99,235,0.4)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--color-ice);font-family:var(--font-mono);font-size:15px;padding:0 28px;height:52px;border-radius:var(--radius);border:1.5px solid var(--color-ice);cursor:pointer;transition:var(--transition-fast)}
+.btn-outline:hover{background:rgba(168,216,234,0.08);transform:scale(1.02)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;color:var(--color-ice);letter-spacing:0.2em;text-transform:uppercase;display:block;margin-bottom:16px}
+.top-bar{background:var(--color-electric);height:44px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:12px;color:#fff;letter-spacing:0.05em}
+.top-bar span{margin:0 16px;opacity:0.6}
+.nav{position:sticky;top:0;z-index:1000;height:72px;display:flex;align-items:center;transition:background 0.4s ease,box-shadow 0.4s ease}
+.nav.scrolled{background:rgba(10,15,30,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(168,216,234,0.1)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav-logo{font-family:var(--font-display);font-style:italic;font-size:22px;color:var(--color-pure-white);display:flex;align-items:center;gap:10px;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-links a{font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-white);transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--color-ice)}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-phone{font-family:var(--font-mono);font-size:14px;color:var(--color-ice)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--color-white)}
+.mobile-nav{display:none;position:fixed;inset:0;z-index:999;background:var(--color-bg);flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{font-family:var(--font-sans);font-size:28px;font-weight:700;color:var(--color-white);text-transform:uppercase;transition:color 0.2s}
+.mobile-nav a:hover{color:var(--color-ice)}
+.mobile-nav-phone{font-family:var(--font-mono);font-size:22px;color:var(--color-ice);margin-top:16px}
+.mobile-close{position:absolute;top:24px;right:24px;background:none;border:none;cursor:pointer;font-size:32px;color:var(--color-white);line-height:1}
+@media(max-width:1023px){.nav-links,.nav-right .btn-primary{display:none}.hamburger{display:flex}}
+/* PAGE HERO */
+.page-hero{position:relative;height:65vh;min-height:480px;display:flex;align-items:flex-end;overflow:hidden;background:var(--color-bg)}
+.page-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0.45;animation:drift 14s ease-in-out infinite alternate}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,9,18,0.95) 0%,rgba(6,9,18,0.35) 60%,rgba(6,9,18,0.1) 100%)}
+.page-hero-content{position:relative;z-index:2;padding:0 0 72px;max-width:700px}
+.page-hero-content h1{font-family:var(--font-display);font-style:italic;font-weight:700;font-size:clamp(42px,6vw,72px);line-height:1.05;color:var(--color-pure-white);margin-bottom:16px}
+.page-hero-content h1 .accent{color:var(--color-ice)}
+.page-hero-sub{font-size:17px;color:var(--color-steel);max-width:540px}
+.breadcrumb{font-family:var(--font-mono);font-size:11px;color:var(--color-steel);letter-spacing:0.12em;margin-bottom:24px;text-transform:uppercase}
+.breadcrumb a{color:var(--color-ice)}
+.section-h2{font-family:var(--font-display);font-style:italic;font-size:clamp(32px,4vw,52px);font-weight:700;color:var(--color-pure-white);line-height:1.1;margin-top:12px}
+/* AREAS */
+.areas-section{padding:var(--section-pad)}
+.areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+@media(max-width:1023px){.areas-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:767px){.areas-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:479px){.areas-grid{grid-template-columns:1fr}}
+.area-card{background:var(--color-bg-2);border-radius:var(--radius);padding:28px 24px;display:flex;flex-direction:column;gap:8px;border-top:2px solid transparent;transition:var(--transition-med);cursor:default}
+.area-card:hover{border-top-color:var(--color-ice);transform:translateY(-4px)}
+.area-card.primary{border-top-color:var(--color-ice)}
+.area-name{font-weight:700;font-size:17px;color:var(--color-pure-white)}
+.area-badge{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--color-ice);background:rgba(168,216,234,0.1);display:inline-block;padding:2px 8px;border-radius:2px;width:fit-content}
+.area-dist{font-family:var(--font-mono);font-size:12px;color:var(--color-steel)}
+/* MAP PLACEHOLDER */
+.map-section{background:var(--color-bg-2);padding:var(--section-pad);border-top:1px solid rgba(148,163,184,0.1)}
+.map-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+@media(max-width:1023px){.map-inner{grid-template-columns:1fr;gap:40px}}
+.map-visual{position:relative;border-radius:var(--radius);overflow:hidden;height:420px;background:var(--color-bg-3)}
+.map-visual-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;border:1px solid rgba(168,216,234,0.1)}
+.map-pin{width:64px;height:64px;background:rgba(168,216,234,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.map-visual-label{font-family:var(--font-display);font-style:italic;font-size:32px;color:var(--color-ice)}
+.map-visual-sub{font-family:var(--font-mono);font-size:12px;color:var(--color-steel);text-align:center;max-width:240px;line-height:1.6}
+.coverage-list{display:flex;flex-direction:column;gap:20px}
+.coverage-item{padding:20px 24px;background:var(--color-bg);border-left:3px solid var(--color-ice);border-radius:var(--radius)}
+.coverage-item-label{font-family:var(--font-mono);font-size:11px;color:var(--color-steel);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.coverage-item-value{font-size:17px;color:var(--color-pure-white);font-weight:600}
+/* CTA / FOOTER */
+.cta-banner{background:var(--color-bg-3);padding:100px 0;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(168,216,234,0.12) 0%,transparent 60%);pointer-events:none}
+.cta-banner h2{font-family:var(--font-display);font-style:italic;font-size:clamp(36px,5vw,56px);color:var(--color-pure-white);margin:16px 0 20px}
+.cta-banner p{font-size:17px;color:var(--color-steel);margin-bottom:36px}
+.cta-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.footer{background:var(--color-bg-3);padding:80px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;padding-bottom:64px}
+@media(max-width:1023px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:639px){.footer-grid{grid-template-columns:1fr}}
+.footer-logo{font-family:var(--font-display);font-style:italic;font-size:22px;color:var(--color-pure-white);font-weight:700;margin-bottom:8px}
+.footer-tagline{font-size:14px;color:var(--color-ice);margin-bottom:12px}
+.footer-about{font-size:14px;color:var(--color-steel);line-height:1.6;margin-bottom:12px}
+.footer-license{font-family:var(--font-mono);font-size:11px;color:var(--color-steel);opacity:0.6;margin-bottom:20px}
+.footer-socials{display:flex;gap:12px}
+.social-icon{width:36px;height:36px;background:rgba(168,216,234,0.08);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--color-steel);transition:var(--transition-fast)}
+.social-icon:hover{background:rgba(168,216,234,0.15);color:var(--color-ice)}
+.footer-heading{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:var(--color-steel);margin-bottom:20px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:14px;color:var(--color-steel);transition:color 0.2s}
+.footer-links a:hover{color:var(--color-ice)}
+.footer-phone{display:block;font-family:var(--font-mono);font-size:22px;color:var(--color-ice);margin-bottom:8px;font-weight:500}
+.footer-email{display:block;font-size:14px;color:var(--color-steel);margin-bottom:16px;transition:color 0.2s}
+.footer-email:hover{color:var(--color-ice)}
+.footer-address{font-size:14px;color:var(--color-steel);line-height:1.6;margin-bottom:16px}
+.footer-hours{font-size:13px;color:var(--color-steel);display:flex;flex-direction:column;gap:4px}
+.footer-hours span{color:var(--color-white);font-weight:500}
+.footer-bottom{border-top:1px solid rgba(148,163,184,0.1);padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-family:var(--font-mono);font-size:12px;color:var(--color-steel)}
+.footer-bottom-links{display:flex;gap:20px}
+.footer-bottom-links a{color:var(--color-steel);transition:color 0.2s}
+.footer-bottom-links a:hover{color:var(--color-ice)}
+</style>
+</head>
+<body>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="top-bar">📍 Serving Metro City &amp; Surrounding Areas <span>·</span> (219) 301-6532 <span>·</span> Same-Day Available</div>
+<header>
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L10 18M2 10L18 10M4 4L16 16M16 4L4 16" stroke="#A8D8EA" stroke-width="1.5" stroke-linecap="round"/></svg>ARCTIC AIRE</a>
+      <ul class="nav-links">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="areas.html" class="active">Service Areas</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="tel:2193016532" class="nav-phone">(219) 301-6532</a>
+        <a href="index.html#quote" class="btn-primary">Get Free Quote</a>
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+    <a href="index.html" class="mobile-link">Home</a>
+    <a href="services.html" class="mobile-link">Services</a>
+    <a href="about.html" class="mobile-link">About</a>
+    <a href="reviews.html" class="mobile-link">Reviews</a>
+    <a href="areas.html" class="mobile-link">Service Areas</a>
+    <a href="faq.html" class="mobile-link">FAQ</a>
+    <a href="tel:2193016532" class="mobile-nav-phone">(219) 301-6532</a>
+    <a href="index.html#quote" class="btn-primary">Get Free Quote</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="pageHeroHeading">
+    <div class="page-hero-bg" style="background-image:url('hero-areas.png')" role="img" aria-label="Aerial view of suburban neighborhood at twilight"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Service Areas</div>
+      <span class="eyebrow">WHERE WE WORK</span>
+      <h1 id="pageHeroHeading">Metro City &amp;<br><span class="accent">Surrounding Communities.</span></h1>
+      <p class="page-hero-sub">Same-day service available across a 40-mile radius. If you're close, we can be there fast.</p>
+    </div>
+  </section>
+
+  <!-- AREAS GRID -->
+  <section class="areas-section" aria-labelledby="areasHeading">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">COVERAGE MAP</span>
+        <h2 class="section-h2" id="areasHeading">Every Neighborhood<br>We Serve.</h2>
+      </div>
+      <div class="areas-grid stagger">
+        <div class="area-card primary"><div class="area-name">Metro City</div><div class="area-badge">Headquarters</div><div class="area-dist">Same-day · Priority dispatch</div></div>
+        <div class="area-card"><div class="area-name">Northside</div><div class="area-dist">~8 miles · Same-day available</div></div>
+        <div class="area-card"><div class="area-name">Eastbridge</div><div class="area-dist">~12 miles · Same-day available</div></div>
+        <div class="area-card"><div class="area-name">Westlake</div><div class="area-dist">~10 miles · Same-day available</div></div>
+        <div class="area-card"><div class="area-name">Greenfield</div><div class="area-dist">~15 miles · Next-day priority</div></div>
+        <div class="area-card"><div class="area-name">Riverside Heights</div><div class="area-dist">~18 miles · Next-day priority</div></div>
+        <div class="area-card"><div class="area-name">Cedar Grove</div><div class="area-dist">~22 miles · Scheduled service</div></div>
+        <div class="area-card"><div class="area-name">Harborview</div><div class="area-dist">~25 miles · Scheduled service</div></div>
+        <div class="area-card"><div class="area-name">Lakefield</div><div class="area-dist">~28 miles · Scheduled service</div></div>
+        <div class="area-card"><div class="area-name">Maplewood</div><div class="area-dist">~30 miles · Scheduled service</div></div>
+        <div class="area-card"><div class="area-name">Summit Park</div><div class="area-dist">~32 miles · Scheduled service</div></div>
+        <div class="area-card"><div class="area-name">Clearwater</div><div class="area-dist">~35 miles · Call to confirm</div></div>
+      </div>
+      <p style="margin-top:32px;font-family:var(--font-mono);font-size:13px;color:var(--color-steel);text-align:center" class="reveal">
+        Don't see your area? <a href="tel:2193016532" style="color:var(--color-ice);text-decoration:underline">Call us</a> — we may still be able to help.
+      </p>
+    </div>
+  </section>
+
+  <!-- COVERAGE DETAIL -->
+  <section class="map-section" aria-labelledby="coverageHeading">
+    <div class="container">
+      <div class="map-inner">
+        <div class="map-visual reveal" aria-hidden="true">
+          <div class="map-visual-inner">
+            <div class="map-pin">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#A8D8EA"/></svg>
+            </div>
+            <div class="map-visual-label">40-Mile Radius</div>
+            <div class="map-visual-sub">Centered on Metro City · Same-day service within 25 miles · Extended coverage available</div>
+          </div>
+        </div>
+        <div class="coverage-list reveal">
+          <span class="eyebrow">SERVICE COVERAGE</span>
+          <h2 class="section-h2" id="coverageHeading">What Your Location<br>Means for Service.</h2>
+          <div style="margin-top:32px;display:flex;flex-direction:column;gap:16px">
+            <div class="coverage-item"><div class="coverage-item-label">Within 20 miles</div><div class="coverage-item-value">Same-day service · Emergency 2-hr response</div></div>
+            <div class="coverage-item"><div class="coverage-item-label">20–30 miles</div><div class="coverage-item-value">Next-day priority · Same-day when available</div></div>
+            <div class="coverage-item"><div class="coverage-item-label">30–40 miles</div><div class="coverage-item-value">Scheduled service · Call to confirm availability</div></div>
+            <div class="coverage-item"><div class="coverage-item-label">Beyond 40 miles</div><div class="coverage-item-value">Large commercial projects considered</div></div>
+          </div>
+          <div style="margin-top:36px;display:flex;gap:16px;flex-wrap:wrap">
+            <a href="index.html#quote" class="btn-primary">Check My Area →</a>
+            <a href="tel:2193016532" class="btn-outline">(219) 301-6532</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner"><div class="container reveal"><span class="eyebrow" style="text-align:center">IN YOUR AREA</span><h2>We're Closer Than<br>You Think.</h2><p>Same-day service across Metro City and all surrounding communities.</p><div class="cta-btns"><a href="index.html#quote" class="btn-primary">Get Free Quote →</a><a href="tel:2193016532" class="btn-outline">(219) 301-6532</a></div></div></section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">ARCTIC AIRE</div><p class="footer-tagline"><em>Precision. Comfort. Perfection.</em></p><p class="footer-about">Licensed, insured, and factory-certified HVAC services for residential and commercial clients.</p><p class="footer-license">License #HVAC-2024-0830 · Fully Insured</p><div class="footer-socials"><a href="#" aria-label="Facebook" class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" aria-label="Instagram" class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></div></div>
+      <div><h3 class="footer-heading">Services</h3><ul class="footer-links"><li><a href="services.html">AC Installation</a></li><li><a href="services.html">Heating Systems</a></li><li><a href="services.html">Air Quality</a></li><li><a href="services.html">Emergency Repair</a></li><li><a href="services.html">Maintenance Plans</a></li></ul></div>
+      <div><h3 class="footer-heading">Company</h3><ul class="footer-links"><li><a href="about.html">About Arctic Aire</a></li><li><a href="areas.html">Service Areas</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="#">Careers</a></li><li><a href="index.html#quote">Contact</a></li></ul></div>
+      <div><h3 class="footer-heading">Contact</h3><a href="tel:2193016532" class="footer-phone">(219) 301-6532</a><a href="mailto:info@arcticaire.com" class="footer-email">info@arcticaire.com</a><p class="footer-address">123 Climate Drive<br>Metro City, ST 00000</p><div class="footer-hours"><div><span>Mon–Fri:</span> 7am–8pm</div><div><span>Sat–Sun:</span> 8am–6pm</div><div><span>Emergency:</span> 24/7</div></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2024 Arctic Aire Climate Solutions. All rights reserved.</span><div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+  </div>
+</footer>
+<script>
+(function(){
+  const dot=document.getElementById('cursorDot');
+  if(window.matchMedia('(hover:none)').matches&&dot)dot.style.display='none';
+  else if(dot)document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';});
+  const nav=document.getElementById('mainNav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>30),{passive:true});
+  const hamburger=document.getElementById('hamburgerBtn'),mobileNav=document.getElementById('mobileNav'),mobileClose=document.getElementById('mobileClose');
+  hamburger&&hamburger.addEventListener('click',()=>{mobileNav.classList.add('open');hamburger.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';});
+  mobileClose&&mobileClose.addEventListener('click',()=>{mobileNav.classList.remove('open');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow='';});
+  document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',()=>{mobileNav.classList.remove('open');document.body.style.overflow='';}));
+  const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');obs.unobserve(en.target);}}),{threshold:0.1});
+  document.querySelectorAll('.reveal,.stagger').forEach(el=>obs.observe(el));
+})();
+</script>
+</body>
+</html>

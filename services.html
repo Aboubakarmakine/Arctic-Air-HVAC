@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Arctic Aire Climate Solutions — Explore our full range of HVAC services: AC installation, heating systems, air quality, maintenance plans, and smart home integration.">
+<title>Services | Arctic Aire Climate Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--color-bg:#0A0F1E;--color-bg-2:#111827;--color-bg-3:#060912;--color-ice:#A8D8EA;--color-electric:#2563EB;--color-steel:#94A3B8;--color-white:#F8FAFC;--color-pure-white:#FFFFFF;--font-display:'Cormorant Garamond',serif;--font-sans:'DM Sans',sans-serif;--font-mono:'DM Mono',monospace;--radius:4px;--shadow-card:0 4px 32px rgba(0,0,0,0.4);--shadow-glow:0 0 40px rgba(168,216,234,0.12);--transition-fast:all 0.2s cubic-bezier(0.4,0,0.2,1);--transition-med:all 0.35s cubic-bezier(0.4,0,0.2,1);--section-pad:120px 0;--container:1240px}
+@keyframes drift{from{transform:translate(0%,0%) scale(1)}to{transform:translate(8%,4%) scale(1.1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.001ms!important;transition-duration:0.001ms!important}}
+html{scroll-behavior:smooth}
+body{background:var(--color-bg);color:var(--color-white);font-family:var(--font-sans);font-size:17px;line-height:1.75;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.skip-link{position:absolute;top:-100px;left:16px;z-index:9999;background:var(--color-electric);color:#fff;padding:8px 16px;border-radius:var(--radius);font-family:var(--font-sans);transition:top 0.2s}
+.skip-link:focus{top:16px}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+.cursor-dot{width:10px;height:10px;background:var(--color-ice);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s ease,opacity 0.3s;mix-blend-mode:screen}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.stagger>*{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.stagger.visible>*:nth-child(1){opacity:1;transform:translateY(0);transition-delay:0s}
+.stagger.visible>*:nth-child(2){opacity:1;transform:translateY(0);transition-delay:0.1s}
+.stagger.visible>*:nth-child(3){opacity:1;transform:translateY(0);transition-delay:0.2s}
+.stagger.visible>*:nth-child(4){opacity:1;transform:translateY(0);transition-delay:0.3s}
+.stagger.visible>*:nth-child(5){opacity:1;transform:translateY(0);transition-delay:0.4s}
+.stagger.visible>*:nth-child(6){opacity:1;transform:translateY(0);transition-delay:0.5s}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--color-electric);color:#fff;font-family:var(--font-sans);font-weight:700;font-size:15px;padding:0 32px;height:52px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:0.02em;transition:var(--transition-fast)}
+.btn-primary:hover{transform:scale(1.02);box-shadow:0 0 24px rgba(37,99,235,0.4)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--color-ice);font-family:var(--font-mono);font-size:15px;padding:0 28px;height:52px;border-radius:var(--radius);border:1.5px solid var(--color-ice);cursor:pointer;transition:var(--transition-fast)}
+.btn-outline:hover{background:rgba(168,216,234,0.08);transform:scale(1.02)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;color:var(--color-ice);letter-spacing:0.2em;text-transform:uppercase;display:block;margin-bottom:16px}
+
+/* NAV */
+.top-bar{background:var(--color-electric);height:44px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:12px;color:#fff;letter-spacing:0.05em;white-space:nowrap;overflow:hidden}
+.top-bar span{margin:0 16px;opacity:0.6}
+.nav{position:sticky;top:0;z-index:1000;height:72px;display:flex;align-items:center;transition:background 0.4s ease,box-shadow 0.4s ease}
+.nav.scrolled{background:rgba(10,15,30,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(168,216,234,0.1)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav-logo{font-family:var(--font-display);font-style:italic;font-size:22px;color:var(--color-pure-white);display:flex;align-items:center;gap:10px;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-links a{font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-white);transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--color-ice)}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-phone{font-family:var(--font-mono);font-size:14px;color:var(--color-ice)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--color-white);transition:var(--transition-fast)}
+.mobile-nav{display:none;position:fixed;inset:0;z-index:999;background:var(--color-bg);flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{font-family:var(--font-sans);font-size:28px;font-weight:700;color:var(--color-white);letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s}
+.mobile-nav a:hover{color:var(--color-ice)}
+.mobile-nav-phone{font-family:var(--font-mono);font-size:22px;color:var(--color-ice);margin-top:16px}
+.mobile-close{position:absolute;top:24px;right:24px;background:none;border:none;cursor:pointer;font-size:32px;color:var(--color-white);line-height:1}
+@media(max-width:1023px){.nav-links,.nav-right .btn-primary{display:none}.hamburger{display:flex}}
+
+/* PAGE HERO */
+.page-hero{position:relative;height:65vh;min-height:480px;display:flex;align-items:flex-end;overflow:hidden;background:var(--color-bg)}
+.page-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0.38;animation:drift 14s ease-in-out infinite alternate}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,9,18,0.95) 0%,rgba(6,9,18,0.4) 60%,rgba(6,9,18,0.15) 100%)}
+.page-hero-content{position:relative;z-index:2;padding:0 0 72px;max-width:700px}
+.page-hero-content h1{font-family:var(--font-display);font-style:italic;font-weight:700;font-size:clamp(42px,6vw,72px);line-height:1.05;color:var(--color-pure-white);margin-bottom:16px}
+.page-hero-content h1 .accent{color:var(--color-ice)}
+.page-hero-sub{font-size:17px;color:var(--color-steel);max-width:540px}
+.breadcrumb{font-family:var(--font-mono);font-size:11px;color:var(--color-steel);letter-spacing:0.12em;margin-bottom:24px;text-transform:uppercase}
+.breadcrumb a{color:var(--color-ice);transition:opacity 0.2s}
+.breadcrumb a:hover{opacity:0.7}
+
+/* SERVICES SECTION */
+.section-pad{padding:var(--section-pad)}
+.section-h2{font-family:var(--font-display);font-style:italic;font-size:clamp(32px,4vw,52px);font-weight:700;color:var(--color-pure-white);line-height:1.1;margin-top:12px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
+@media(max-width:1023px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:639px){.services-grid{grid-template-columns:1fr}}
+.service-card{background:var(--color-bg-2);border-top:2px solid var(--color-ice);border-radius:var(--radius);padding:44px 36px 36px;display:flex;flex-direction:column;transition:var(--transition-med)}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-glow)}
+.service-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.service-icon{width:44px;height:44px;background:rgba(168,216,234,0.1);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:22px}
+.service-num{font-family:var(--font-mono);font-size:13px;color:var(--color-ice);opacity:0.7}
+.service-title{font-family:var(--font-sans);font-weight:700;font-size:20px;color:var(--color-pure-white);margin-bottom:12px}
+.service-desc{font-size:15px;color:var(--color-steel);flex:1;margin-bottom:24px;line-height:1.75}
+.service-features{list-style:none;margin-bottom:24px}
+.service-features li{font-size:14px;color:var(--color-steel);padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.1);display:flex;align-items:center;gap:8px}
+.service-features li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--color-ice);flex-shrink:0}
+.service-link{font-family:var(--font-sans);font-size:14px;color:var(--color-ice);margin-top:auto;transition:var(--transition-fast)}
+.service-link:hover{opacity:0.8;letter-spacing:0.05em}
+
+/* BRANDS */
+.brands{background:var(--color-bg-2);padding:80px 0;border-top:1px solid rgba(148,163,184,0.1)}
+.brands-heading{font-family:var(--font-mono);font-size:11px;color:var(--color-steel);letter-spacing:0.15em;text-transform:uppercase;text-align:center;margin-bottom:40px}
+.brands-row{display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap}
+.brand-name{font-family:var(--font-display);font-style:italic;font-size:24px;color:var(--color-steel);opacity:0.5;transition:opacity 0.2s}
+.brand-name:hover{opacity:1;color:var(--color-white)}
+
+/* CTA BANNER */
+.cta-banner{background:var(--color-bg-3);padding:100px 0;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(168,216,234,0.12) 0%,transparent 60%);pointer-events:none}
+.cta-banner h2{font-family:var(--font-display);font-style:italic;font-size:clamp(36px,5vw,56px);color:var(--color-pure-white);margin:16px 0 20px}
+.cta-banner p{font-size:17px;color:var(--color-steel);margin-bottom:36px}
+.cta-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+
+/* FOOTER */
+.footer{background:var(--color-bg-3);padding:80px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;padding-bottom:64px}
+@media(max-width:1023px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:639px){.footer-grid{grid-template-columns:1fr}}
+.footer-logo{font-family:var(--font-display);font-style:italic;font-size:22px;color:var(--color-pure-white);font-weight:700;margin-bottom:8px}
+.footer-tagline{font-family:var(--font-sans);font-size:14px;color:var(--color-ice);margin-bottom:12px}
+.footer-about{font-size:14px;color:var(--color-steel);line-height:1.6;margin-bottom:12px}
+.footer-license{font-family:var(--font-mono);font-size:11px;color:var(--color-steel);opacity:0.6;margin-bottom:20px}
+.footer-socials{display:flex;gap:12px}
+.social-icon{width:36px;height:36px;background:rgba(168,216,234,0.08);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--color-steel);transition:var(--transition-fast)}
+.social-icon:hover{background:rgba(168,216,234,0.15);color:var(--color-ice)}
+.footer-heading{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:var(--color-steel);margin-bottom:20px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:14px;color:var(--color-steel);transition:color 0.2s}
+.footer-links a:hover{color:var(--color-ice)}
+.footer-phone{display:block;font-family:var(--font-mono);font-size:22px;color:var(--color-ice);margin-bottom:8px;font-weight:500}
+.footer-email{display:block;font-size:14px;color:var(--color-steel);margin-bottom:16px;transition:color 0.2s}
+.footer-email:hover{color:var(--color-ice)}
+.footer-address{font-size:14px;color:var(--color-steel);line-height:1.6;margin-bottom:16px}
+.footer-hours{font-size:13px;color:var(--color-steel);display:flex;flex-direction:column;gap:4px}
+.footer-hours span{color:var(--color-white);font-weight:500}
+.footer-bottom{border-top:1px solid rgba(148,163,184,0.1);padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-family:var(--font-mono);font-size:12px;color:var(--color-steel)}
+.footer-bottom-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.footer-bottom-links a{color:var(--color-steel);transition:color 0.2s}
+.footer-bottom-links a:hover{color:var(--color-ice)}
+</style>
+</head>
+<body>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- TOP BAR -->
+<div class="top-bar" role="banner">
+  🔧 Same-Day Service Available <span>·</span> (219) 301-6532 <span>·</span> Residential &amp; Commercial
+</div>
+
+<!-- NAV -->
+<header>
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Arctic Aire home">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2L10 18M2 10L18 10M4 4L16 16M16 4L4 16" stroke="#A8D8EA" stroke-width="1.5" stroke-linecap="round"/></svg>
+        ARCTIC AIRE
+      </a>
+      <ul class="nav-links">
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="areas.html">Service Areas</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="tel:2193016532" class="nav-phone">(219) 301-6532</a>
+        <a href="index.html#quote" class="btn-primary">Get Free Quote</a>
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+    <a href="index.html" class="mobile-link">Home</a>
+    <a href="services.html" class="mobile-link">Services</a>
+    <a href="about.html" class="mobile-link">About</a>
+    <a href="reviews.html" class="mobile-link">Reviews</a>
+    <a href="areas.html" class="mobile-link">Service Areas</a>
+    <a href="faq.html" class="mobile-link">FAQ</a>
+    <a href="tel:2193016532" class="mobile-nav-phone">(219) 301-6532</a>
+    <a href="index.html#quote" class="btn-primary">Get Free Quote</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- PAGE HERO -->
+  <section class="page-hero" aria-labelledby="pageHeroHeading">
+    <div class="page-hero-bg" style="background-image:url('hero-services.png')" role="img" aria-label="Modern split AC system in luxury home"></div>
+    <div class="page-hero-overlay" aria-hidden="true"></div>
+    <div class="container page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Services</div>
+      <span class="eyebrow">WHAT WE DO</span>
+      <h1 id="pageHeroHeading">Every System.<br><span class="accent">Every Season.</span></h1>
+      <p class="page-hero-sub">Factory-certified HVAC services for residential and commercial properties — installed, repaired, and maintained to the highest standard.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="section-pad" style="background:var(--color-bg)" aria-labelledby="servicesHeading">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">OUR SERVICES</span>
+        <h2 class="section-h2" id="servicesHeading">Precision for Every<br>Climate Need.</h2>
+      </div>
+      <div class="services-grid stagger">
+        <article class="service-card">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">❄</div>
+            <span class="service-num">01</span>
+          </div>
+          <h3 class="service-title">AC Installation &amp; Replacement</h3>
+          <p class="service-desc">Precision-fitted systems sized for your exact space, installed by factory-certified technicians. We handle every brand and system type.</p>
+          <ul class="service-features">
+            <li>Central air system installation</li>
+            <li>Ductless mini-split systems</li>
+            <li>Multi-zone setups</li>
+            <li>Old system removal &amp; disposal</li>
+          </ul>
+          <a href="index.html#quote" class="service-link">Get a Quote →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">◈</div>
+            <span class="service-num">02</span>
+          </div>
+          <h3 class="service-title">Heating Systems</h3>
+          <p class="service-desc">From heat pumps to high-efficiency furnaces — engineered warmth when it matters most. We install, replace, and repair all heating types.</p>
+          <ul class="service-features">
+            <li>Gas &amp; electric furnaces</li>
+            <li>Heat pump installation</li>
+            <li>Boiler systems</li>
+            <li>Radiant floor heating</li>
+          </ul>
+          <a href="index.html#quote" class="service-link">Get a Quote →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">◉</div>
+            <span class="service-num">03</span>
+          </div>
+          <h3 class="service-title">Air Quality Systems</h3>
+          <p class="service-desc">HEPA filtration, UV germicidal purification, and whole-home dehumidification for air quality you can actually feel.</p>
+          <ul class="service-features">
+            <li>HEPA &amp; media filters</li>
+            <li>UV air purifiers</li>
+            <li>Whole-home humidifiers</li>
+            <li>ERV / HRV ventilation</li>
+          </ul>
+          <a href="index.html#quote" class="service-link">Get a Quote →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">⊕</div>
+            <span class="service-num">04</span>
+          </div>
+          <h3 class="service-title">Repair &amp; Diagnostics</h3>
+          <p class="service-desc">Fast, accurate system diagnosis using digital testing equipment. Transparent flat-rate pricing before any work begins. Same-day in most cases.</p>
+          <ul class="service-features">
+            <li>Digital refrigerant diagnostics</li>
+            <li>Compressor &amp; coil repair</li>
+            <li>Duct leakage testing</li>
+            <li>Emergency 24/7 response</li>
+          </ul>
+          <a href="index.html#quote" class="service-link">Get a Quote →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">▣</div>
+            <span class="service-num">05</span>
+          </div>
+          <h3 class="service-title">Maintenance Plans</h3>
+          <p class="service-desc">Proactive seasonal tune-ups that extend system life, prevent costly breakdowns, and keep your warranty intact. Priority scheduling included.</p>
+          <ul class="service-features">
+            <li>Bi-annual tune-up visits</li>
+            <li>Filter replacement program</li>
+            <li>Priority emergency response</li>
+            <li>Discounted repair pricing</li>
+          </ul>
+          <a href="index.html#quote" class="service-link">Get a Quote →</a>
+        </article>
+        <article class="service-card">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">⊞</div>
+            <span class="service-num">06</span>
+          </div>
+          <h3 class="service-title">Smart Home Integration</h3>
+          <p class="service-desc">Nest, Ecobee, Honeywell, and custom smart thermostat installation, configuration, and app setup — all handled by our certified technicians.</p>
+          <ul class="service-features">
+            <li>Nest &amp; Ecobee installation</li>
+            <li>Zoning system setup</li>
+            <li>App &amp; voice control config</li>
+            <li>Energy usage optimization</li>
+          </ul>
+          <a href="index.html#quote" class="service-link">Get a Quote →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS WE SERVICE -->
+  <section class="brands" aria-label="Brands we service">
+    <div class="container">
+      <p class="brands-heading">Certified to service every major brand</p>
+      <div class="brands-row reveal">
+        <span class="brand-name">Carrier</span>
+        <span class="brand-name">Trane</span>
+        <span class="brand-name">Lennox</span>
+        <span class="brand-name">Rheem</span>
+        <span class="brand-name">Goodman</span>
+        <span class="brand-name">York</span>
+        <span class="brand-name">Daikin</span>
+        <span class="brand-name">Mitsubishi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-banner" aria-labelledby="ctaHeading">
+    <div class="container reveal">
+      <span class="eyebrow" style="text-align:center">READY TO START</span>
+      <h2 id="ctaHeading">Same-Day Service<br>Available Now.</h2>
+      <p>Call us or request a free quote online. We respond within 60 minutes.</p>
+      <div class="cta-btns">
+        <a href="index.html#quote" class="btn-primary">Get Free Quote →</a>
+        <a href="tel:2193016532" class="btn-outline">(219) 301-6532</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">ARCTIC AIRE</div>
+        <p class="footer-tagline"><em>Precision. Comfort. Perfection.</em></p>
+        <p class="footer-about">Licensed, insured, and factory-certified HVAC services for residential and commercial clients.</p>
+        <p class="footer-license">License #HVAC-2024-0830 · Fully Insured</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook" class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram" class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="Google" class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Services</h3>
+        <ul class="footer-links">
+          <li><a href="services.html">AC Installation</a></li>
+          <li><a href="services.html">Heating Systems</a></li>
+          <li><a href="services.html">Air Quality</a></li>
+          <li><a href="services.html">Emergency Repair</a></li>
+          <li><a href="services.html">Maintenance Plans</a></li>
+          <li><a href="services.html">Smart Thermostats</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Company</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">About Arctic Aire</a></li>
+          <li><a href="about.html">Meet Our Technicians</a></li>
+          <li><a href="areas.html">Service Areas</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="index.html#quote">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Contact</h3>
+        <a href="tel:2193016532" class="footer-phone">(219) 301-6532</a>
+        <a href="mailto:info@arcticaire.com" class="footer-email">info@arcticaire.com</a>
+        <p class="footer-address">123 Climate Drive<br>Metro City, ST 00000</p>
+        <div class="footer-hours">
+          <div><span>Mon–Fri:</span> 7am–8pm</div>
+          <div><span>Sat–Sun:</span> 8am–6pm</div>
+          <div><span>Emergency:</span> 24/7</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Arctic Aire Climate Solutions. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const dot=document.getElementById('cursorDot');
+  if(window.matchMedia('(hover:none)').matches&&dot){dot.style.display='none';}
+  else if(dot){document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';});}
+  const nav=document.getElementById('mainNav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>30)},{passive:true});
+  const hamburger=document.getElementById('hamburgerBtn');
+  const mobileNav=document.getElementById('mobileNav');
+  const mobileClose=document.getElementById('mobileClose');
+  hamburger&&hamburger.addEventListener('click',()=>{mobileNav.classList.add('open');hamburger.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';});
+  mobileClose&&mobileClose.addEventListener('click',()=>{mobileNav.classList.remove('open');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow='';});
+  document.querySelectorAll('.mobile-link,.mobile-nav .btn-primary').forEach(l=>l.addEventListener('click',()=>{mobileNav.classList.remove('open');hamburger&&hamburger.setAttribute('aria-expanded','false');document.body.style.overflow='';}));
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:0.1});
+  document.querySelectorAll('.reveal,.stagger').forEach(el=>obs.observe(el));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(!id)return;const t=document.getElementById(id);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+})();
+</script>
+</body>
+</html>
